@@ -23,7 +23,7 @@ class AizdevumsController extends Controller
 {
     
 
-    $dati = $request->validate([
+    $parads = $request->validate([
         'veids' => 'required',
         'prieksmets' => 'required|string',
         'draugs' => 'required|string',
@@ -33,7 +33,7 @@ class AizdevumsController extends Controller
     ]);
 
     try {
-        Aizdevums::create($dati);
+        Aizdevums::create($parads);
         return back()->with('success', 'Viss bumbās!');
     } catch (\Exception $e) {
         return back()->withErrors(['db_error' => $e->getMessage()]);
