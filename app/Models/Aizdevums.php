@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Aizdevums extends Model
 {
-    // Šī rinda ir svarīga, jo tava tabula migrācijā ir 'aizdevums'
+    
     protected $table = 'aizdevums';
 
     protected $fillable = [

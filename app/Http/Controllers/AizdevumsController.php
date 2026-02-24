@@ -11,7 +11,7 @@ class AizdevumsController extends Controller
 {
     public function index()
     {
-        // Atlasām tikai neatdotos un sakārtojam pēc termiņa
+        
         $aizdevumi = Aizdevums::where('ir_atgriezts', false)
             ->orderBy('atgriezsanas_datums', 'asc')
             ->get();
@@ -21,8 +21,7 @@ class AizdevumsController extends Controller
 
     public function store(Request $request)
 {
-    // 1. Apskaties, ko vispār saņem no formas
-    // dd($request->all()); 
+    
 
     $dati = $request->validate([
         'veids' => 'required',
@@ -55,7 +54,7 @@ class AizdevumsController extends Controller
 
     public function destroy(Aizdevums $aizdevums)
     {
-        // Izmantojam Route Model Binding (Aizdevums $aizdevums) - kods tīrāks
+        
         $aizdevums->delete();
 
         return redirect('/')->with('success', 'Manta atzīmēta kā atgriezta!');

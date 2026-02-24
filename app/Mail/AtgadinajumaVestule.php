@@ -13,20 +13,16 @@ class AtgadinajumaVestule extends Mailable
 {
     use Queueable, SerializesModels;
 
-    // Definējam mainīgo, kas būs pieejams e-pasta skatā
+   
     public $aizdevums;
 
-    /**
-     * Izveidojam jaunu vēstules instanci.
-     */
+   
     public function __construct(Aizdevums $aizdevums)
     {
         $this->aizdevums = $aizdevums;
     }
 
-    /**
-     * Iestatām e-pasta tematu un sūtītāju (pēc izvēles).
-     */
+    
     public function envelope(): Envelope
     {
         return new Envelope(
@@ -34,13 +30,11 @@ class AtgadinajumaVestule extends Mailable
         );
     }
 
-    /**
-     * Norādām uz Blade failu, kurā ir e-pasta teksts.
-     */
+   
     public function content(): Content
     {
         return new Content(
-            view: 'emails.atgadinajums', // Pārliecinies, ka šāds fails eksistē!
+            view: 'emails.atgadinajums',
         );
     }
 
